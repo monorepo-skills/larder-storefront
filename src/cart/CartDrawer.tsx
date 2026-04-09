@@ -15,6 +15,7 @@ export function CartDrawer() {
           <CartLine
             key={line.sku}
             line={line}
+            onChange={(next) => cart.set(lines.map((l) => (l.sku === next.sku ? next : l)))}
             onRemove={() => cart.set(lines.filter((l) => l.sku !== line.sku))}
           />
         ))}
