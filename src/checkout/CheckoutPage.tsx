@@ -28,9 +28,9 @@ export function CheckoutPage() {
         ))}
       </ul>
       <DeliverySlotPicker slots={slots} value={slot} onChange={setSlot} />
-      <Button variant="primary" disabled={!slot} onClick={() => setConfirming(true)}>Place order</Button>
+      <Button variant="solid" disabled={!slot} onClick={() => setConfirming(true)}>Place order</Button>
       <Modal open={confirming} title="Place order?" onClose={() => setConfirming(false)}>
-        <Button variant="primary" onClick={() => void api.placeOrder({ lines, slotId: slot! })}>Confirm</Button>
+        <Button variant="solid" onClick={() => void api.placeOrder({ lines, slotId: slot! })}>Confirm</Button>
         <Button variant="ghost" onClick={() => setConfirming(false)}>Cancel</Button>
       </Modal>
     </main>

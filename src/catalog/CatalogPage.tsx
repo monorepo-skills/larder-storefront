@@ -19,7 +19,7 @@ export function CatalogPage() {
         {products.map((p) => (
           <li key={p.sku}>
             <ProductLink product={p} />
-            <Button variant="primary" disabled={!p.inStock} onClick={() => void addToCart(p)}>Add</Button>
+            <Button variant="solid" disabled={!p.inStock} onClick={() => void addToCart(p)}>Add</Button>
           </li>
         ))}
       </ul>
