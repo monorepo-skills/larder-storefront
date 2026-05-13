@@ -20,7 +20,7 @@ export function PromoCodeForm() {
   return (
     <form onSubmit={(e) => { e.preventDefault(); void apply(); }}>
       <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Promo code" />
-      <Button type="submit" variant="secondary" disabled={!code}>Apply</Button>
+      <Button type="submit" variant="outline" disabled={!code}>Apply</Button>
       {error && <p role="alert">{error}</p>}
     </form>
   );

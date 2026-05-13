@@ -21,8 +21,8 @@ export function CartDrawer() {
         ))}
       </ul>
       <PromoCodeForm />
-      <Button variant="secondary" onClick={() => cart.set([])}>Empty cart</Button>
-      <Button variant="primary" onClick={() => navigate('/checkout')}>Checkout</Button>
+      <Button variant="outline" onClick={() => cart.set([])}>Empty cart</Button>
+      <Button variant="solid" onClick={() => navigate('/checkout')}>Checkout</Button>
     </aside>
   );
 }
