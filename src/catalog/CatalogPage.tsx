@@ -17,7 +17,7 @@ export function CatalogPage() {
       <h1>Fresh today</h1>
       <ul>
         {products.map((p) => (
-          <li key={p.sku}>
+          <li key={p.productId}>
             <ProductLink product={p} />
             <Button variant="solid" disabled={!p.inStock} onClick={() => void addToCart(p)}>Add</Button>
           </li>

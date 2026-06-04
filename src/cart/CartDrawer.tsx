@@ -13,10 +13,10 @@ export function CartDrawer() {
       <ul>
         {lines.map((line) => (
           <CartLine
-            key={line.sku}
+            key={line.productId}
             line={line}
-            onChange={(next) => cart.set(lines.map((l) => (l.sku === next.sku ? next : l)))}
-            onRemove={() => cart.set(lines.filter((l) => l.sku !== line.sku))}
+            onChange={(next) => cart.set(lines.map((l) => (l.productId === next.productId ? next : l)))}
+            onRemove={() => cart.set(lines.filter((l) => l.productId !== line.productId))}
           />
         ))}
       </ul>

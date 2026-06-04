@@ -3,7 +3,7 @@ import { api } from '../api';
 import { cart } from './cartStore';
 
 export async function addToCart(product: Product): Promise<string | null> {
-  const line = await api.addCartLine({ sku: product.sku, quantity: 1 });
+  const line = await api.addCartLine({ productId: product.productId, quantity: 1 });
   cart.set([...cart.get(), line]);
   return null;
 }
