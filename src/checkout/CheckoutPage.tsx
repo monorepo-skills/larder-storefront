@@ -24,7 +24,7 @@ export function CheckoutPage() {
       <h1>Checkout</h1>
       <ul>
         {lines.map((l, i) => (
-          <li key={l.name}>{l.name}: {((totals[i] - shares[i]) / 100).toFixed(2)}</li>
+          <li key={l.productId}>{l.name}: {((totals[i] - shares[i]) / 100).toFixed(2)}</li>
         ))}
       </ul>
       <DeliverySlotPicker slots={slots} value={slot} onChange={setSlot} />
