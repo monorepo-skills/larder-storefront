@@ -1,5 +1,5 @@
 import type { Product } from '@larder/api-client';
-import { Button } from '@larder/ui';
+import { Button, Toast } from '@larder/ui';
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { addToCart } from '../cart/addToCart';
@@ -7,6 +7,7 @@ import { ProductLink } from './ProductLink';
 
 export function CatalogPage() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
     void api.listProducts().then(setProducts);
@@ -19,10 +20,11 @@ export function CatalogPage() {
         {products.map((p) => (
           <li key={p.productId}>
             <ProductLink product={p} />
-            <Button variant="solid" disabled={!p.inStock} onClick={() => void addToCart(p)}>Add</Button>
+            <Button variant="solid" disabled={!p.inStock} onClick={() => void addToCart(p).then(setMessage)}>Add</Button>
           </li>
         ))}
       </ul>
+      {message && <Toast tone="danger" message={message} onDismiss={() => setMessage(null)} />}
     </main>
   );
 }
